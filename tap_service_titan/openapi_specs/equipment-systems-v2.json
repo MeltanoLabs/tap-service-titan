@@ -388,6 +388,166 @@
                 ]
             }
         },
+        "/tenant/{tenant}/equipment-systems/custom-field-types": {
+            "get": {
+                "tags": [
+                    "EquipmentSystems"
+                ],
+                "summary": "Gets a list of custom field types available for equipment systems",
+                "operationId": "EquipmentSystems_GetCustomFieldTypes",
+                "parameters": [
+                    {
+                        "name": "tenant",
+                        "in": "path",
+                        "description": "Tenant ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "descending",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "createdBefore",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "createdOnOrAfter",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "modifiedBefore",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "modifiedOnOrAfter",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request has succeeded",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LocationEquipment.Repositories.Types.RepositoryPageResult_Of_LocationEquipment.CustomFieldTypeModel"
+                                },
+                                "example": {
+                                    "page": 0,
+                                    "pageSize": 0,
+                                    "hasMore": true,
+                                    "data": [
+                                        {
+                                            "id": 0,
+                                            "name": "string",
+                                            "dataType": "Text",
+                                            "dataTypeOptions": [
+                                                "string"
+                                            ],
+                                            "createdOn": "string",
+                                            "modifiedOn": "string"
+                                        }
+                                    ],
+                                    "totalCount": 0
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "The request cannot be processed, check validation errors or request format",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponse"
+                                },
+                                "example": {
+                                    "type": "string",
+                                    "title": "string",
+                                    "status": 0,
+                                    "traceId": "string",
+                                    "errors": {},
+                                    "data": {}
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Provided authentication is insufficient to grant access",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponse"
+                                },
+                                "example": {
+                                    "type": "string",
+                                    "title": "string",
+                                    "status": 0,
+                                    "traceId": "string",
+                                    "errors": {},
+                                    "data": {}
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKeyHeader": [],
+                        "oauth": [
+                            "tn.eqs.equipmentsystems:r"
+                        ]
+                    }
+                ]
+            }
+        },
         "/tenant/{tenant}/equipment-systems/{id}": {
             "get": {
                 "tags": [
@@ -3139,7 +3299,9 @@
                                             "dataType": "Text",
                                             "dataTypeOptions": [
                                                 "string"
-                                            ]
+                                            ],
+                                            "createdOn": "string",
+                                            "modifiedOn": "string"
                                         }
                                     ],
                                     "totalCount": 0
@@ -3447,6 +3609,100 @@
                     "True",
                     "Any",
                     "False"
+                ]
+            },
+            "LocationEquipment.Repositories.Types.RepositoryPageResult_Of_LocationEquipment.CustomFieldTypeModel": {
+                "required": [
+                    "page",
+                    "pageSize",
+                    "hasMore",
+                    "data"
+                ],
+                "type": "object",
+                "properties": {
+                    "page": {
+                        "type": "integer",
+                        "description": "Page number, starting from 1.",
+                        "format": "int32"
+                    },
+                    "pageSize": {
+                        "type": "integer",
+                        "description": "The number of items per page.",
+                        "format": "int32"
+                    },
+                    "hasMore": {
+                        "type": "boolean",
+                        "description": "Indicates whether there are more items available beyond the current page."
+                    },
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LocationEquipment.CustomFieldTypeModel"
+                        },
+                        "description": "The list of items on the current page."
+                    },
+                    "totalCount": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Optional total count of items across all pages.",
+                        "format": "int32"
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Implementation of a paginated result for repository queries."
+            },
+            "LocationEquipment.CustomFieldTypeModel": {
+                "required": [
+                    "id",
+                    "name",
+                    "dataType",
+                    "dataTypeOptions",
+                    "createdOn",
+                    "modifiedOn"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "dataType": {
+                        "$ref": "#/components/schemas/CustomFieldDataType"
+                    },
+                    "dataTypeOptions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "createdOn": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "modifiedOn": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "CustomFieldDataType": {
+                "enum": [
+                    "Text",
+                    "Dropdown",
+                    "Numeric"
+                ],
+                "type": "string",
+                "description": "",
+                "x-enumNames": [
+                    "Text",
+                    "Dropdown",
+                    "Numeric"
                 ]
             },
             "EquipmentSystems.V2.EquipmentSystemDetailedResponse": {
@@ -4800,90 +5056,6 @@
                 },
                 "additionalProperties": false,
                 "description": "Result of an attachment file upload operation"
-            },
-            "LocationEquipment.Repositories.Types.RepositoryPageResult_Of_LocationEquipment.CustomFieldTypeModel": {
-                "required": [
-                    "page",
-                    "pageSize",
-                    "hasMore",
-                    "data"
-                ],
-                "type": "object",
-                "properties": {
-                    "page": {
-                        "type": "integer",
-                        "description": "Page number, starting from 1.",
-                        "format": "int32"
-                    },
-                    "pageSize": {
-                        "type": "integer",
-                        "description": "The number of items per page.",
-                        "format": "int32"
-                    },
-                    "hasMore": {
-                        "type": "boolean",
-                        "description": "Indicates whether there are more items available beyond the current page."
-                    },
-                    "data": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/LocationEquipment.CustomFieldTypeModel"
-                        },
-                        "description": "The list of items on the current page."
-                    },
-                    "totalCount": {
-                        "type": [
-                            "integer",
-                            "null"
-                        ],
-                        "description": "Optional total count of items across all pages.",
-                        "format": "int32"
-                    }
-                },
-                "additionalProperties": false,
-                "description": "Implementation of a paginated result for repository queries."
-            },
-            "LocationEquipment.CustomFieldTypeModel": {
-                "required": [
-                    "id",
-                    "name",
-                    "dataType",
-                    "dataTypeOptions"
-                ],
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer",
-                        "format": "int64"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "dataType": {
-                        "$ref": "#/components/schemas/CustomFieldDataType"
-                    },
-                    "dataTypeOptions": {
-                        "type": "array",
-                        "items": {
-                            "type": "string"
-                        }
-                    }
-                },
-                "additionalProperties": false
-            },
-            "CustomFieldDataType": {
-                "enum": [
-                    "Text",
-                    "Dropdown",
-                    "Numeric"
-                ],
-                "type": "string",
-                "description": "",
-                "x-enumNames": [
-                    "Text",
-                    "Dropdown",
-                    "Numeric"
-                ]
             }
         },
         "securitySchemes": {

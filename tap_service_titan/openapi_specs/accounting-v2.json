@@ -12071,6 +12071,91 @@
                     }
                 ]
             }
+        },
+        "/tenant/{tenant}/tax-zones/resolve": {
+            "post": {
+                "tags": [
+                    "TaxZones"
+                ],
+                "summary": "Resolves the tax zone that matches a given street address.",
+                "description": "Wraps the existing internal address-to-tax-zone resolution (the same logic used, e.g., when a\nlocation's actual tax zone is determined). This endpoint does not create, modify, or remove any tax\nzone or tax zone region data - it only reports which already-configured tax zone, if any, matches the\nsupplied address.",
+                "operationId": "TaxZones_Resolve",
+                "parameters": [
+                    {
+                        "name": "tenant",
+                        "in": "path",
+                        "description": "Tenant ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "The street address to resolve to a tax zone.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Accounting.V2.ResolveTaxZoneRequest"
+                            },
+                            "example": {
+                                "street": "string",
+                                "unit": "string",
+                                "city": "string",
+                                "state": "string",
+                                "zip": "string",
+                                "country": "string"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "\n            The address was evaluated without error. Check status in the response body: Resolved\n            means taxZoneId is populated; NoMatch means the address is valid but does not fall\n            within any configured tax zone - this is distinct from a lookup failure.\n            ",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Accounting.V2.ResolveTaxZoneResponse"
+                                },
+                                "example": {
+                                    "taxZoneId": 0,
+                                    "status": {}
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "The request was missing a required field (Street).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponse"
+                                },
+                                "example": {
+                                    "type": "string",
+                                    "title": "string",
+                                    "status": 0,
+                                    "traceId": "string",
+                                    "errors": {},
+                                    "data": {}
+                                }
+                            }
+                        }
+                    },
+                    "502": {
+                        "description": "\n            Tax zone resolution failed unexpectedly (e.g. an error from a downstream lookup). Distinct from a\n            200 response with a NoMatch status, which indicates a successful lookup that found no match.\n            "
+                    }
+                },
+                "security": [
+                    {
+                        "apiKeyHeader": [],
+                        "oauth": [
+                            "tn.acc.taxzones:w"
+                        ]
+                    }
+                ]
+            }
         }
     },
     "components": {
@@ -18063,7 +18148,8 @@
                     "UseTaxLiability",
                     "CreditCardPayable",
                     "UncategorizedExpense",
-                    "OverheadApplied"
+                    "OverheadApplied",
+                    "Subcontractor"
                 ],
                 "type": "string",
                 "description": "",
@@ -18106,7 +18192,8 @@
                     "UseTaxLiability",
                     "CreditCardPayable",
                     "UncategorizedExpense",
-                    "OverheadApplied"
+                    "OverheadApplied",
+                    "Subcontractor"
                 ]
             },
             "Accounting.V2.WellKnownAccountsResponse": {
@@ -20061,7 +20148,8 @@
                     "ExpenseTransaction",
                     "ServiceAgreementVisit",
                     "ServiceAgreementBudget",
-                    "CostPoolAllocation"
+                    "CostPoolAllocation",
+                    "Subcontract"
                 ],
                 "type": "string",
                 "description": "",
@@ -20091,7 +20179,8 @@
                     "ExpenseTransaction",
                     "ServiceAgreementVisit",
                     "ServiceAgreementBudget",
-                    "CostPoolAllocation"
+                    "CostPoolAllocation",
+                    "Subcontract"
                 ]
             },
             "Accounting.V2.EmptyJeHandling": {
@@ -22259,6 +22348,93 @@
                     "Labor",
                     "Material"
                 ]
+            },
+            "Accounting.V2.ResolveTaxZoneResponse": {
+                "required": [
+                    "status"
+                ],
+                "type": "object",
+                "properties": {
+                    "taxZoneId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "The Id of the tax zone that matches the supplied address.\nNull when Status is NoMatch.",
+                        "format": "int64"
+                    },
+                    "status": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Accounting.V2.TaxZoneResolutionStatus"
+                            }
+                        ],
+                        "description": "The outcome of the tax zone resolution attempt."
+                    }
+                },
+                "additionalProperties": false,
+                "description": "The result of resolving an address to a configured tax zone."
+            },
+            "Accounting.V2.TaxZoneResolutionStatus": {
+                "enum": [
+                    "Resolved",
+                    "NoMatch"
+                ],
+                "type": "string",
+                "description": "The outcome of a resolve-tax-zone-by-address request.",
+                "x-enumNames": [
+                    "Resolved",
+                    "NoMatch"
+                ]
+            },
+            "Accounting.V2.ResolveTaxZoneRequest": {
+                "type": "object",
+                "properties": {
+                    "street": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Street address line (e.g. \"123 Main St\"). Required."
+                    },
+                    "unit": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Apartment, suite, or unit number"
+                    },
+                    "city": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "City"
+                    },
+                    "state": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "State or province (two-letter code, e.g. \"WA\")"
+                    },
+                    "zip": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Zip or postal code"
+                    },
+                    "country": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Country"
+                    }
+                },
+                "additionalProperties": false,
+                "description": "A street address to resolve to a configured tax zone."
             }
         },
         "securitySchemes": {
@@ -22301,7 +22477,8 @@
                             "tn.acc.paymentterms:r": "Accounting \u2192 Payment Terms (Read)",
                             "tn.acc.paymenttypes:r": "Accounting \u2192 Payment Types (Read)",
                             "tn.acc.remittancevendors:r": "Accounting \u2192 Remittance Vendors (Read)",
-                            "tn.acc.taxzones:r": "Accounting \u2192 Tax Zones (Read)"
+                            "tn.acc.taxzones:r": "Accounting \u2192 Tax Zones (Read)",
+                            "tn.acc.taxzones:w": "Accounting \u2192 Tax Zones (Write)"
                         }
                     }
                 }
