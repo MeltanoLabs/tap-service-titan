@@ -60,7 +60,6 @@
                         "in": "query",
                         "description": "Values: [Any, Published, Unpublished]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Forms.V2.StatusField"
@@ -80,7 +79,6 @@
                         "in": "query",
                         "description": "Values: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -241,7 +239,6 @@
                         "in": "query",
                         "description": "Values: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -263,7 +260,6 @@
                         "in": "query",
                         "description": "Values: [Started, Completed, Any]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Forms.Contracts.FormSubmissions.SubmissionStatus"
@@ -294,7 +290,6 @@
                         "in": "query",
                         "description": "Values: [Job, Call, Customer, Location, Equipment, Technician, JobAppointment, Membership, Truck]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Forms.Contracts.FormSubmissions.FormOwnerType"
@@ -380,6 +375,7 @@
                                                     "id": "string",
                                                     "name": "string",
                                                     "type": "string",
+                                                    "instanceId": "string",
                                                     "description": "string",
                                                     "units": [
                                                         {
@@ -1157,6 +1153,13 @@
                     },
                     "type": {
                         "type": "string"
+                    },
+                    "instanceId": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "guid"
                     },
                     "description": {
                         "type": "string"

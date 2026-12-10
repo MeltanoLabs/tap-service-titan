@@ -93,7 +93,6 @@
                         "in": "query",
                         "description": "Operator to be used between the name-value pairs. Can be \"Or\" or \"And\", default is \"And\".\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.LogicalOperator"
@@ -199,7 +198,6 @@
                         "in": "query",
                         "description": "Filter by bill type (defaults to Procurement)\\\nValues: [NotSet, Procurement, ApBill]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.ApBillType"
@@ -284,7 +282,6 @@
                         "in": "query",
                         "description": "Filter by three-way match discrepancy status\\\nValues: [NoDiscrepancy, Discrepancy]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.ApBillThreeWayMatchDiscrepancy"
@@ -380,6 +377,7 @@
                                                 "country": "string"
                                             },
                                             "budgetCodeId": 0,
+                                            "costingIntent": "string",
                                             "items": [
                                                 {
                                                     "order": 0,
@@ -599,6 +597,7 @@
                                         "country": "string"
                                     },
                                     "budgetCodeId": 0,
+                                    "costingIntent": "string",
                                     "items": [
                                         {
                                             "order": 0,
@@ -1156,7 +1155,6 @@
                         "in": "query",
                         "description": "Operator to be used between the name-value pairs. Can be \"Or\" or \"And\", default is \"And\".\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.LogicalOperator"
@@ -1306,7 +1304,8 @@
                                                         0
                                                     ]
                                                 }
-                                            ]
+                                            ],
+                                            "postDate": "string"
                                         }
                                     ]
                                 }
@@ -1767,7 +1766,6 @@
                         "in": "query",
                         "description": "Operator to be used between the name-value pairs. Can be \"Or\" or \"And\", default is \"And\".\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.LogicalOperator"
@@ -1858,7 +1856,8 @@
                                                     "name": "string",
                                                     "value": "string"
                                                 }
-                                            ]
+                                            ],
+                                            "postDate": "string"
                                         }
                                     ]
                                 }
@@ -2231,7 +2230,6 @@
                         "in": "query",
                         "description": "Values: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -2374,7 +2372,6 @@
                         "in": "query",
                         "description": "Operator to be used between the name-value pairs. Can be \"Or\" or \"And\", default is \"And\".\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.LogicalOperator"
@@ -2395,7 +2392,6 @@
                         "in": "query",
                         "description": "Values: [Equal, NotEqual, GreaterThan, GreaterThanOrEqual, LessThan, LessThanOrEqual]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.Shared.AmountComparisonOperator"
@@ -2416,7 +2412,6 @@
                         "in": "query",
                         "description": "Values: [Equal, NotEqual, GreaterThan, GreaterThanOrEqual, LessThan, LessThanOrEqual]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.Shared.AmountComparisonOperator"
@@ -2611,7 +2606,6 @@
                         "in": "query",
                         "description": "Values: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -2781,7 +2775,6 @@
                         "in": "query",
                         "description": "Values: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -3518,7 +3511,6 @@
                         "in": "query",
                         "description": "Values: [NeedsReview, Reviewed]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.DepositReviewStatus"
@@ -3531,7 +3523,6 @@
                         "in": "query",
                         "description": "Values: [Undefined, Open, Deposited]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.DepositStatus"
@@ -3544,7 +3535,6 @@
                         "in": "query",
                         "description": "Values: [Pending, Posted, Exported]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.SyncStatus"
@@ -3656,7 +3646,8 @@
                                                 "number": "string",
                                                 "type": "string",
                                                 "detailType": "string"
-                                            }
+                                            },
+                                            "postDate": "string"
                                         }
                                     ]
                                 }
@@ -4087,7 +4078,6 @@
                         "in": "query",
                         "description": "Operator to be used between the name-value pairs. Can be \"Or\" or \"And\", default is \"And\".\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.LogicalOperator"
@@ -4183,6 +4173,7 @@
                                             "summary": "string",
                                             "createdOn": "string",
                                             "modifiedOn": "string",
+                                            "postDate": "string",
                                             "syncStatus": "string",
                                             "expenseStatus": "string",
                                             "needsReview": true,
@@ -4362,6 +4353,7 @@
                                     "summary": "string",
                                     "createdOn": "string",
                                     "modifiedOn": "string",
+                                    "postDate": "string",
                                     "syncStatus": "string",
                                     "expenseStatus": "string",
                                     "needsReview": true,
@@ -4971,6 +4963,7 @@
                                             "materialSkuId": 0,
                                             "membershipId": 0,
                                             "paidOn": "string",
+                                            "postDate": "string",
                                             "invoiceConfiguration": "JobInvoice",
                                             "rateSheetId": 0,
                                             "id": 0,
@@ -5349,7 +5342,8 @@
                                             "total": "string",
                                             "type": "string",
                                             "typeId": "string",
-                                            "unappliedAmount": "string"
+                                            "unappliedAmount": "string",
+                                            "postDate": "string"
                                         }
                                     ]
                                 }
@@ -5534,6 +5528,7 @@
                                                 "setOn": "string",
                                                 "setByUserId": 0
                                             },
+                                            "costingIntent": "string",
                                             "active": true
                                         }
                                     ]
@@ -5642,7 +5637,6 @@
                         "in": "query",
                         "description": "Account source\\\nValues: [Undefined, AccountingSystem, ManuallyCreated, PublicApi]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.GeneralLedgerAccountSource"
@@ -5655,7 +5649,6 @@
                         "in": "query",
                         "description": "Specify if only active accounts, only inactive accounts, or both, should be retrieved.\nBy default, only active accounts will be retrieved.\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -6268,7 +6261,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -6474,7 +6466,6 @@
                         "in": "query",
                         "description": "Operator to be used between the name-value pairs. Can be \"Or\" or \"And\", default is \"And\".\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.LogicalOperator"
@@ -6550,7 +6541,6 @@
                         "in": "query",
                         "description": "Values: [NotSet, Procurement, ApBill, RecurringBill]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.BillType"
@@ -6633,7 +6623,6 @@
                         "in": "query",
                         "description": "Values: [NoDiscrepancy, Discrepancy]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.InventoryBillThreeWayMatchDiscrepancy"
@@ -6763,7 +6752,8 @@
                                             "type": {},
                                             "setOn": "string",
                                             "setByUserId": 0
-                                        }
+                                        },
+                                        "costingIntent": "string"
                                     }
                                 ]
                             }
@@ -6869,7 +6859,6 @@
                         "in": "query",
                         "description": "Operator to be used between the name-value pairs. Can be \"Or\" or \"And\", default is \"And\".\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.LogicalOperator"
@@ -6945,7 +6934,6 @@
                         "in": "query",
                         "description": "Values: [NotSet, Procurement, ApBill, RecurringBill]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.BillType"
@@ -7028,7 +7016,6 @@
                         "in": "query",
                         "description": "Values: [NoDiscrepancy, Discrepancy]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.InventoryBillThreeWayMatchDiscrepancy"
@@ -7160,7 +7147,8 @@
                                                 "type": {},
                                                 "setOn": "string",
                                                 "setByUserId": 0
-                                            }
+                                            },
+                                            "costingIntent": "string"
                                         }
                                     ]
                                 }
@@ -7535,7 +7523,6 @@
                         "in": "query",
                         "description": "Values: [ActiveOnly, InactiveOnly, All]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.Share.ActiveStateFilterType"
@@ -7625,7 +7612,6 @@
                         "in": "query",
                         "description": "Operator to be used between the name-value pairs. Can be \"Or\" or \"And\", default is \"And\".\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.LogicalOperator"
@@ -8022,6 +8008,7 @@
                                             "materialSkuId": 0,
                                             "membershipId": 0,
                                             "paidOn": "string",
+                                            "postDate": "string",
                                             "invoiceConfiguration": "JobInvoice",
                                             "rateSheetId": 0
                                         }
@@ -9710,7 +9697,6 @@
                         "in": "query",
                         "description": "Indicates whether empty journal entries should be included in journal entry query results.\\\nThis argument doesn't have effect when journal entries are requested by their ids,\\\nin which case empty journal entries are never excluded.\\\nValues: [IncludeExceptNotSynced, Include, Exclude]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.EmptyJeHandling"
@@ -10366,7 +10352,6 @@
                         "in": "query",
                         "description": "Default: null (ActiveOnly)\n            \\\nValues: [ActiveOnly, InactiveOnly, All]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.Share.ActiveStateFilterType"
@@ -10454,7 +10439,6 @@
                         "in": "query",
                         "description": "Operator to be used between the name-value pairs. Can be \"Or\" or \"And\", default is \"And\".\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.LogicalOperator"
@@ -10573,7 +10557,6 @@
                         "in": "query",
                         "description": "Values: [Undefined, JournalEntry, ReceivePayment]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Accounting.V2.PaymentTransactionType"
@@ -10659,7 +10642,8 @@
                                             "total": "string",
                                             "type": "string",
                                             "typeId": "string",
-                                            "unappliedAmount": "string"
+                                            "unappliedAmount": "string",
+                                            "postDate": "string"
                                         }
                                     ]
                                 }
@@ -11416,7 +11400,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -11632,7 +11615,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -11928,7 +11910,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -12067,6 +12048,91 @@
                         "apiKeyHeader": [],
                         "oauth": [
                             "tn.acc.taxzones:r"
+                        ]
+                    }
+                ]
+            }
+        },
+        "/tenant/{tenant}/tax-zones/resolve": {
+            "post": {
+                "tags": [
+                    "TaxZones"
+                ],
+                "summary": "Resolves the tax zone that matches a given street address.",
+                "description": "Wraps the existing internal address-to-tax-zone resolution (the same logic used, e.g., when a\nlocation's actual tax zone is determined). This endpoint does not create, modify, or remove any tax\nzone or tax zone region data - it only reports which already-configured tax zone, if any, matches the\nsupplied address.",
+                "operationId": "TaxZones_Resolve",
+                "parameters": [
+                    {
+                        "name": "tenant",
+                        "in": "path",
+                        "description": "Tenant ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "The street address to resolve to a tax zone.",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Accounting.V2.ResolveTaxZoneRequest"
+                            },
+                            "example": {
+                                "street": "string",
+                                "unit": "string",
+                                "city": "string",
+                                "state": "string",
+                                "zip": "string",
+                                "country": "string"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "\n            The address was evaluated without error. Check status in the response body: Resolved\n            means taxZoneId is populated; NoMatch means the address is valid but does not fall\n            within any configured tax zone - this is distinct from a lookup failure.\n            ",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Accounting.V2.ResolveTaxZoneResponse"
+                                },
+                                "example": {
+                                    "taxZoneId": 0,
+                                    "status": {}
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "The request was missing a required field (Street).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponse"
+                                },
+                                "example": {
+                                    "type": "string",
+                                    "title": "string",
+                                    "status": 0,
+                                    "traceId": "string",
+                                    "errors": {},
+                                    "data": {}
+                                }
+                            }
+                        }
+                    },
+                    "502": {
+                        "description": "\n            Tax zone resolution failed unexpectedly (e.g. an error from a downstream lookup). Distinct from a\n            200 response with a NoMatch status, which indicates a successful lookup that found no match.\n            "
+                    }
+                },
+                "security": [
+                    {
+                        "apiKeyHeader": [],
+                        "oauth": [
+                            "tn.acc.taxzones:w"
                         ]
                     }
                 ]
@@ -12423,6 +12489,13 @@
                         ],
                         "description": "Budget code ID associated with the bill",
                         "format": "int64"
+                    },
+                    "costingIntent": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Costing intent of the bill's purchase order: \"Stock\" (cost is booked to the Inventory asset) or \"JobDirect\"\n(cost is booked to the job). Null when the bill has no purchase order (standalone, OCR, API, recurring, subcontract).\nRead-only; it reflects the purchase order's intent at the time of the request, not when the bill was created."
                     },
                     "items": {
                         "type": [
@@ -13466,6 +13539,14 @@
                             "$ref": "#/components/schemas/Accounting.V2.ApCreditExpenseItemResponse"
                         },
                         "description": "List of expense items on the credit"
+                    },
+                    "postDate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The date the transaction was posted on.",
+                        "format": "date-time"
                     }
                 },
                 "additionalProperties": false
@@ -14032,6 +14113,14 @@
                         "items": {
                             "$ref": "#/components/schemas/Accounting.V2.CustomFieldResponse"
                         }
+                    },
+                    "postDate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The date the transaction was posted on.",
+                        "format": "date-time"
                     }
                 },
                 "additionalProperties": false
@@ -15203,6 +15292,14 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "postDate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The date the transaction was posted on.",
+                        "format": "date-time"
                     }
                 },
                 "additionalProperties": false
@@ -15732,6 +15829,14 @@
                             "null"
                         ],
                         "description": "Date and time when the expense was last modified.",
+                        "format": "date-time"
+                    },
+                    "postDate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The date the transaction was posted on.",
                         "format": "date-time"
                     },
                     "syncStatus": {
@@ -16278,6 +16383,14 @@
                             "string",
                             "null"
                         ],
+                        "format": "date-time"
+                    },
+                    "postDate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The date the transaction was posted on.",
                         "format": "date-time"
                     },
                     "invoiceConfiguration": {
@@ -17472,6 +17585,14 @@
                             "string",
                             "null"
                         ]
+                    },
+                    "postDate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The date the transaction was posted on.",
+                        "format": "date-time"
                     }
                 },
                 "additionalProperties": false
@@ -17624,6 +17745,7 @@
                             "string",
                             "null"
                         ],
+                        "description": "The date the transaction was posted on.",
                         "format": "date-time"
                     },
                     "batch": {
@@ -17731,6 +17853,13 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "costingIntent": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Costing intent of the bill's purchase order: \"Stock\" (cost is booked to the Inventory asset) or \"JobDirect\"\n(cost is booked to the job). Null when the bill has no purchase order (standalone, OCR, API, recurring, subcontract).\nRead-only; it reflects the purchase order's intent at the time of the request, not when the bill was created."
                     },
                     "active": {
                         "type": "boolean"
@@ -18063,7 +18192,8 @@
                     "UseTaxLiability",
                     "CreditCardPayable",
                     "UncategorizedExpense",
-                    "OverheadApplied"
+                    "OverheadApplied",
+                    "Subcontractor"
                 ],
                 "type": "string",
                 "description": "",
@@ -18106,7 +18236,8 @@
                     "UseTaxLiability",
                     "CreditCardPayable",
                     "UncategorizedExpense",
-                    "OverheadApplied"
+                    "OverheadApplied",
+                    "Subcontractor"
                 ]
             },
             "Accounting.V2.WellKnownAccountsResponse": {
@@ -18412,6 +18543,7 @@
                             "string",
                             "null"
                         ],
+                        "description": "The date the transaction was posted on.",
                         "format": "date-time"
                     },
                     "batch": {
@@ -18519,6 +18651,13 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "costingIntent": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Costing intent of the bill's purchase order: \"Stock\" (cost is booked to the Inventory asset) or \"JobDirect\"\n(cost is booked to the job). Null when the bill has no purchase order (standalone, OCR, API, recurring, subcontract).\nRead-only; it reflects the purchase order's intent at the time of the request, not when the bill was created."
                     }
                 },
                 "additionalProperties": false
@@ -19012,6 +19151,14 @@
                             "string",
                             "null"
                         ],
+                        "format": "date-time"
+                    },
+                    "postDate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The date the transaction was posted on.",
                         "format": "date-time"
                     },
                     "invoiceConfiguration": {
@@ -20061,7 +20208,9 @@
                     "ExpenseTransaction",
                     "ServiceAgreementVisit",
                     "ServiceAgreementBudget",
-                    "CostPoolAllocation"
+                    "CostPoolAllocation",
+                    "Subcontract",
+                    "ServiceAgreementJournal"
                 ],
                 "type": "string",
                 "description": "",
@@ -20091,7 +20240,9 @@
                     "ExpenseTransaction",
                     "ServiceAgreementVisit",
                     "ServiceAgreementBudget",
-                    "CostPoolAllocation"
+                    "CostPoolAllocation",
+                    "Subcontract",
+                    "ServiceAgreementJournal"
                 ]
             },
             "Accounting.V2.EmptyJeHandling": {
@@ -21268,6 +21419,14 @@
                             "string",
                             "null"
                         ]
+                    },
+                    "postDate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The date the transaction was posted on.",
+                        "format": "date-time"
                     }
                 },
                 "additionalProperties": false
@@ -22259,6 +22418,93 @@
                     "Labor",
                     "Material"
                 ]
+            },
+            "Accounting.V2.ResolveTaxZoneResponse": {
+                "required": [
+                    "status"
+                ],
+                "type": "object",
+                "properties": {
+                    "taxZoneId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "The Id of the tax zone that matches the supplied address.\nNull when Status is NoMatch.",
+                        "format": "int64"
+                    },
+                    "status": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Accounting.V2.TaxZoneResolutionStatus"
+                            }
+                        ],
+                        "description": "The outcome of the tax zone resolution attempt."
+                    }
+                },
+                "additionalProperties": false,
+                "description": "The result of resolving an address to a configured tax zone."
+            },
+            "Accounting.V2.TaxZoneResolutionStatus": {
+                "enum": [
+                    "Resolved",
+                    "NoMatch"
+                ],
+                "type": "string",
+                "description": "The outcome of a resolve-tax-zone-by-address request.",
+                "x-enumNames": [
+                    "Resolved",
+                    "NoMatch"
+                ]
+            },
+            "Accounting.V2.ResolveTaxZoneRequest": {
+                "type": "object",
+                "properties": {
+                    "street": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Street address line (e.g. \"123 Main St\"). Required."
+                    },
+                    "unit": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Apartment, suite, or unit number"
+                    },
+                    "city": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "City"
+                    },
+                    "state": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "State or province (two-letter code, e.g. \"WA\")"
+                    },
+                    "zip": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Zip or postal code"
+                    },
+                    "country": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Country"
+                    }
+                },
+                "additionalProperties": false,
+                "description": "A street address to resolve to a configured tax zone."
             }
         },
         "securitySchemes": {
@@ -22301,7 +22547,8 @@
                             "tn.acc.paymentterms:r": "Accounting \u2192 Payment Terms (Read)",
                             "tn.acc.paymenttypes:r": "Accounting \u2192 Payment Types (Read)",
                             "tn.acc.remittancevendors:r": "Accounting \u2192 Remittance Vendors (Read)",
-                            "tn.acc.taxzones:r": "Accounting \u2192 Tax Zones (Read)"
+                            "tn.acc.taxzones:r": "Accounting \u2192 Tax Zones (Read)",
+                            "tn.acc.taxzones:w": "Accounting \u2192 Tax Zones (Write)"
                         }
                     }
                 }

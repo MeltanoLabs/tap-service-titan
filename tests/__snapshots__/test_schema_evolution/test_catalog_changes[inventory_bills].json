@@ -483,6 +483,15 @@
     {
       "breadcrumb": [
         "properties",
+        "costingIntent"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "active"
       ],
       "metadata": {
@@ -590,6 +599,13 @@
         ],
         "type": [
           "object",
+          "null"
+        ]
+      },
+      "costingIntent": {
+        "description": "Costing intent of the bill's purchase order: \"Stock\" (cost is booked to the Inventory asset) or \"JobDirect\"\n(cost is booked to the job). Null when the bill has no purchase order (standalone, OCR, API, recurring, subcontract).\nRead-only; it reflects the purchase order's intent at the time of the request, not when the bill was created.",
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -982,6 +998,7 @@
         ]
       },
       "postDate": {
+        "description": "The date the transaction was posted on.",
         "format": "date-time",
         "type": [
           "string",

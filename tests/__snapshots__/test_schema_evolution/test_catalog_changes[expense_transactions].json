@@ -96,6 +96,15 @@
     {
       "breadcrumb": [
         "properties",
+        "postDate"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "syncStatus"
       ],
       "metadata": {
@@ -1102,6 +1111,14 @@
       },
       "number": {
         "description": "User-visible expense transaction number (e.g., \"EXP-00001\").",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "postDate": {
+        "description": "The date the transaction was posted on.",
+        "format": "date-time",
         "type": [
           "string",
           "null"
