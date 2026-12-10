@@ -59,7 +59,6 @@
                         "in": "query",
                         "description": "Gets or sets the type of lead for filtering purposes. Possible values are:\nLeadType.Call\nLeadType.WebBooking\nLeadType.WebLeadForm\nLeadType.ManualJob\nIf null, data for all lead types is returned.\\\nValues: [Call, WebBooking, WebLeadForm, ManualJob]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Marketing.Ads.Client.LeadType"

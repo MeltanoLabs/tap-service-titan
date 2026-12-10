@@ -47,7 +47,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -161,7 +160,6 @@
                         "in": "query",
                         "description": "Can be \"Or\" or \"And\"\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Inventory.V2.LogicalOperator"
@@ -883,6 +881,7 @@
                                             "requiredOn": "string",
                                             "sentOn": "string",
                                             "receivedOn": "string",
+                                            "costingIntent": {},
                                             "createdOn": "string",
                                             "modifiedOn": "string",
                                             "total": 0,
@@ -913,6 +912,7 @@
                                                     ],
                                                     "status": "string",
                                                     "chargeable": true,
+                                                    "isInventory": true,
                                                     "budgetCodeId": 0
                                                 }
                                             ],
@@ -1499,7 +1499,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -1681,6 +1680,7 @@
                                 "jobId": 0,
                                 "technicianId": 0,
                                 "projectId": 0,
+                                "costingIntent": {},
                                 "budgetCodeId": 0,
                                 "shipTo": {
                                     "description": "string",
@@ -2006,6 +2006,7 @@
                                             "requiredOn": "string",
                                             "sentOn": "string",
                                             "receivedOn": "string",
+                                            "costingIntent": {},
                                             "createdOn": "string",
                                             "modifiedOn": "string",
                                             "total": 0,
@@ -2036,6 +2037,7 @@
                                                     ],
                                                     "status": "string",
                                                     "chargeable": true,
+                                                    "isInventory": true,
                                                     "budgetCodeId": 0
                                                 }
                                             ],
@@ -2111,7 +2113,6 @@
                         "in": "query",
                         "description": "Filters by PO request status. Available values are: PendingApproval, Rejected\\\nValues: [PendingApproval, Approved, Rejected]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Inventory.V2.PurchaseOrderRequestStatus"
@@ -2318,6 +2319,7 @@
                                                     ],
                                                     "status": "string",
                                                     "chargeable": true,
+                                                    "isInventory": true,
                                                     "budgetCodeId": 0
                                                 }
                                             ],
@@ -2426,6 +2428,7 @@
                                     "requiredOn": "string",
                                     "sentOn": "string",
                                     "receivedOn": "string",
+                                    "costingIntent": {},
                                     "createdOn": "string",
                                     "modifiedOn": "string",
                                     "total": 0,
@@ -2456,6 +2459,7 @@
                                             ],
                                             "status": "string",
                                             "chargeable": true,
+                                            "isInventory": true,
                                             "budgetCodeId": 0
                                         }
                                     ],
@@ -2557,6 +2561,7 @@
                                 "jobId": 0,
                                 "technicianId": 0,
                                 "projectId": 0,
+                                "costingIntent": {},
                                 "budgetCodeId": 0,
                                 "shipTo": {
                                     "description": "string",
@@ -3645,7 +3650,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -3962,7 +3966,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -4060,7 +4063,6 @@
                         "in": "query",
                         "description": "Can be \"Or\" or \"And\"\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Inventory.V2.LogicalOperator"
@@ -4611,7 +4613,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -4710,7 +4711,6 @@
                         "in": "query",
                         "description": "Can be \"Or\" or \"And\"\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Inventory.V2.LogicalOperator"
@@ -4972,7 +4972,7 @@
                 "tags": [
                     "Returns"
                 ],
-                "summary": "Create a Return",
+                "summary": "Create a Return.\nRequisition and Return to Warehouse type returns cannot be created through the API.",
                 "operationId": "Returns_CreateReturn",
                 "parameters": [
                     {
@@ -5491,7 +5491,7 @@
                 "tags": [
                     "ReturnTypes"
                 ],
-                "summary": "Returns the list of Return Types",
+                "summary": "Returns the list of Return Types.\nRequisition and Return to Warehouse return types are listed, but returns of those types cannot be created through the API.",
                 "operationId": "ReturnTypes_GetList",
                 "parameters": [
                     {
@@ -5893,7 +5893,6 @@
                         "in": "query",
                         "description": "Can be \"Or\" or \"And\"\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Inventory.V2.LogicalOperator"
@@ -6367,7 +6366,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -6902,7 +6900,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -7013,7 +7010,6 @@
                         "in": "query",
                         "description": "Can be \"Or\" or \"And\"\\\nValues: [And, Or]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Inventory.V2.LogicalOperator"
@@ -7671,7 +7667,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -9138,6 +9133,7 @@
                     "shipTo",
                     "vendorDocumentNumber",
                     "date",
+                    "costingIntent",
                     "createdOn",
                     "modifiedOn",
                     "total",
@@ -9277,6 +9273,14 @@
                         "description": "PO received on date",
                         "format": "date-time"
                     },
+                    "costingIntent": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Inventory.V2.PurchaseOrderCostingIntent"
+                            }
+                        ],
+                        "description": "Costing intent of the purchase order. Available values are: Stock, JobDirect.\nJobDirect is the API form of \"Job-Direct\": received items go directly to the job and the lines are non-inventory.\nThe value is the stored intent and is returned whether or not costing intent is enabled for the tenant;\npurchase orders created before the feature read as Stock."
+                    },
                     "createdOn": {
                         "type": "string",
                         "description": "When PO was created, system date",
@@ -9381,6 +9385,18 @@
                 "additionalProperties": false,
                 "description": "Represents address response"
             },
+            "Inventory.V2.PurchaseOrderCostingIntent": {
+                "enum": [
+                    "Stock",
+                    "JobDirect"
+                ],
+                "type": "string",
+                "description": "",
+                "x-enumNames": [
+                    "Stock",
+                    "JobDirect"
+                ]
+            },
             "Inventory.V2.PurchaseOrderItemResponse": {
                 "required": [
                     "id",
@@ -9398,7 +9414,8 @@
                     "total",
                     "serialNumbers",
                     "status",
-                    "chargeable"
+                    "chargeable",
+                    "isInventory"
                 ],
                 "type": "object",
                 "properties": {
@@ -9477,6 +9494,10 @@
                     "chargeable": {
                         "type": "boolean",
                         "description": "Indicates whether item price is charged to customer"
+                    },
+                    "isInventory": {
+                        "type": "boolean",
+                        "description": "Whether the line is an inventory line. All lines of a JobDirect purchase order are non-inventory."
                     },
                     "budgetCodeId": {
                         "type": [
@@ -11044,6 +11065,17 @@
                         "description": "Id of the project for this PO",
                         "format": "int64"
                     },
+                    "costingIntent": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Inventory.V2.PurchaseOrderCostingIntent"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Optional costing intent for this PO. A supplied value is a manual choice; when omitted, the default rules set it"
+                    },
                     "budgetCodeId": {
                         "type": [
                             "integer",
@@ -11270,6 +11302,7 @@
                     "shipTo",
                     "vendorDocumentNumber",
                     "date",
+                    "costingIntent",
                     "createdOn",
                     "modifiedOn",
                     "total",
@@ -11408,6 +11441,14 @@
                         ],
                         "description": "PO received on date",
                         "format": "date-time"
+                    },
+                    "costingIntent": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Inventory.V2.PurchaseOrderCostingIntent"
+                            }
+                        ],
+                        "description": "Costing intent of the purchase order. Available values are: Stock, JobDirect.\nJobDirect is the API form of \"Job-Direct\": received items go directly to the job and the lines are non-inventory.\nThe value is the stored intent and is returned whether or not costing intent is enabled for the tenant;\npurchase orders created before the feature read as Stock."
                     },
                     "createdOn": {
                         "type": "string",
@@ -11740,6 +11781,14 @@
                         "description": "Id of the project for this PO",
                         "format": "int64"
                     },
+                    "costingIntent": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/Inventory.V2.PurchaseOrderCostingIntent"
+                            }
+                        ],
+                        "description": "Costing intent for this PO. A supplied value is a manual choice; when omitted, the current intent and the default rules stay"
+                    },
                     "budgetCodeId": {
                         "type": [
                             "integer",
@@ -11828,7 +11877,6 @@
                     "id",
                     "skuId",
                     "description",
-                    "vendorPartNumber",
                     "quantity",
                     "cost"
                 ],
@@ -11850,8 +11898,11 @@
                         "format": "html"
                     },
                     "vendorPartNumber": {
-                        "type": "string",
-                        "description": "Part number of this item for current vendor"
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Part number of this item for current vendor. Leave it out or send null to keep the current value,\nor send an empty string to clear it. A new item left without one gets the vendor's part number from the pricebook.\nIt can't be changed once the order has been sent."
                     },
                     "quantity": {
                         "type": "number",
@@ -13380,7 +13431,7 @@
                     },
                     "returnTypeId": {
                         "type": "integer",
-                        "description": "Return type Id",
+                        "description": "Return type Id. Requisition and Return to Warehouse return types are not supported.",
                         "format": "int64"
                     },
                     "businessUnitId": {

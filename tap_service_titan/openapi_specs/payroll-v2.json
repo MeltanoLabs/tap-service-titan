@@ -861,7 +861,6 @@
                         "in": "query",
                         "description": "The type of employee\\\nValues: [Technician, Employee]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Payroll.V2.EmployeeType"
@@ -1314,7 +1313,6 @@
                         "in": "query",
                         "description": "Returns job split by active status\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -1497,7 +1495,6 @@
                         "in": "query",
                         "description": "Returns job split by active status\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -1673,7 +1670,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -2134,7 +2130,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -2310,7 +2305,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -2658,7 +2652,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -3120,7 +3113,6 @@
                         "in": "query",
                         "description": "The type of employee\\\nValues: [Technician, Employee]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Payroll.V2.EmployeeType"
@@ -3204,7 +3196,6 @@
                         "in": "query",
                         "description": "Return items of the specified payroll status\\\nValues: [Pending, Expired, Approved, Paid, Locked]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Payroll.V2.PayrollStatus"
@@ -3217,7 +3208,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -3435,7 +3425,6 @@
                         "in": "query",
                         "description": "Return items of the specified payroll status\\\nValues: [Pending, Expired, Approved, Paid, Locked]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Payroll.V2.PayrollStatus"
@@ -3448,7 +3437,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -3666,7 +3654,6 @@
                         "in": "query",
                         "description": "Return items of the specified payroll status\\\nValues: [Pending, Expired, Approved, Paid, Locked]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Payroll.V2.PayrollStatus"
@@ -3679,7 +3666,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -3816,7 +3802,6 @@
                         "in": "query",
                         "description": "The type of employee\\\nValues: [Technician, Employee]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Payroll.V2.EmployeeType"
@@ -3891,7 +3876,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -4514,7 +4498,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -4790,7 +4773,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -4989,7 +4971,6 @@
                         "in": "query",
                         "description": "The employee type\\\nValues: [Technician, Employee]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Payroll.V2.EmployeeType"
@@ -5002,7 +4983,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -5170,7 +5150,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"

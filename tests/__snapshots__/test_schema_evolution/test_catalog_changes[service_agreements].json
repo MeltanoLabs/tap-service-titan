@@ -809,7 +809,7 @@
         ]
       },
       "estimatedTravelCost": {
-        "description": "The dollar amount of estimated travel cost for all visits (can be absent when the agreement is still being built)",
+        "description": "The dollar amount of estimated extra travel and mobilization costs for all visits (can be absent when the agreement is still\nbeing built)",
         "format": "decimal",
         "type": [
           "number",

@@ -149,6 +149,15 @@
     {
       "breadcrumb": [
         "properties",
+        "isInstalledOnEstimated"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "createdOn"
       ],
       "metadata": {
@@ -448,6 +457,13 @@
           "null"
         ]
       },
+      "isInstalledOnEstimated": {
+        "description": "Whether InstalledOn is an estimate rather than a confirmed date.\nfalse means the date is actual. Always false when the Estimated Installed On Date feature is off.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "locationId": {
         "format": "int64",
         "type": [
@@ -687,6 +703,7 @@
       "locationId",
       "customerId",
       "name",
+      "isInstalledOnEstimated",
       "createdOn",
       "modifiedOn",
       "serialNumber",

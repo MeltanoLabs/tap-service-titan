@@ -258,7 +258,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -297,7 +296,6 @@
                         "in": "query",
                         "description": "Return items with specified status AppointmentStatus\\\nValues: [Scheduled, Dispatched, Working, Hold, Done, Canceled]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Jpm.V2.Base.AppointmentStatus"
@@ -1321,7 +1319,7 @@
                 "tags": [
                     "Appointments"
                 ],
-                "summary": "Sets an appointment summary (work performed log) for the specified appointment and technician.\nPrivate preview: available for specific accounts only.",
+                "summary": "Sets an appointment summary (work performed log) for the specified appointment and technician.\nGenerally available. Requires the Work Summaries feature to be enabled for the tenant.",
                 "operationId": "Appointments_SetSummary",
                 "parameters": [
                     {
@@ -1380,7 +1378,7 @@
                         }
                     },
                     "400": {
-                        "description": "Invalid request or feature not enabled",
+                        "description": "Invalid request, or the Work Summaries feature is not enabled for the tenant.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -3910,7 +3908,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (all items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -4425,7 +4422,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (active and inactive items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -4968,7 +4964,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (active and inactive items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -5304,7 +5299,8 @@
                                 "isAutoDispatched": true,
                                 "summaryOfWork": "string",
                                 "noCharge": true,
-                                "recallForId": 0
+                                "recallForId": 0,
+                                "warrantyForId": 0
                             }
                         }
                     }
@@ -5504,7 +5500,9 @@
                                 "bookingId": 0,
                                 "serviceAgreementVisitId": 0,
                                 "noCharge": true,
-                                "recallForId": 0
+                                "recallForId": 0,
+                                "warrantyForId": 0,
+                                "sendBookingConfirmation": true
                             }
                         }
                     }
@@ -5691,7 +5689,6 @@
                         "in": "query",
                         "description": "Filters by job status\n            \\\nValues: [Scheduled, Dispatched, InProgress, Hold, Completed, Canceled]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Jpm.V2.JobStatus"
@@ -5704,7 +5701,6 @@
                         "in": "query",
                         "description": "Filters by appointment status. Return a job if it has any appointment with the specified status.\n            \\\nValues: [Scheduled, Dispatched, Working, Hold, Done, Canceled]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Jpm.V2.JobAppointmentStatus"
@@ -7201,7 +7197,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -9487,7 +9482,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -9958,7 +9952,7 @@
                         "items": {
                             "$ref": "#/components/schemas/Jpm.V2.AppointmentSummaryApiModel"
                         },
-                        "description": "Work performed summaries for this appointment. Private preview: available for specific accounts only."
+                        "description": "Work performed summaries for this appointment. Generally available.\nReturned only when the Work Summaries feature is enabled for the tenant."
                     }
                 },
                 "additionalProperties": false,
@@ -11732,7 +11726,7 @@
                         "items": {
                             "$ref": "#/components/schemas/Jpm.V2.AppointmentSummaryApiModel"
                         },
-                        "description": "Work performed summaries for this appointment. Private preview: available for specific accounts only."
+                        "description": "Work performed summaries for this appointment. Generally available.\nReturned only when the Work Summaries feature is enabled for the tenant."
                     },
                     "id": {
                         "type": "integer",
@@ -12854,6 +12848,21 @@
                         ],
                         "description": "ID of the job that this job is a recall for",
                         "format": "int64"
+                    },
+                    "warrantyForId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "ID of the completed job that this job is a warranty for. The job is marked no-charge unless\nnoCharge is set to false\n            ",
+                        "format": "int64"
+                    },
+                    "sendBookingConfirmation": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ],
+                        "description": "Whether to send the customer a booking confirmation for this job. When not provided, the\ntenant's booking confirmation setting applies\n            "
                     }
                 },
                 "additionalProperties": false
@@ -13073,6 +13082,14 @@
                             "null"
                         ],
                         "description": "ID of the job that this job is a recall for. Set to null to clear.",
+                        "format": "int64"
+                    },
+                    "warrantyForId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "ID of the completed job that this job is a warranty for. Set to null to clear.",
                         "format": "int64"
                     }
                 },

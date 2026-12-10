@@ -222,7 +222,6 @@
                         "in": "query",
                         "description": "Filters by service agreement status\\\nValues: [Draft, Sent, Rejected, Accepted, Activated, Canceled, Expired, AutoRenew]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ServiceAgreements.V2.AgreementStatus"
@@ -966,7 +965,7 @@
                             "number",
                             "null"
                         ],
-                        "description": "The dollar amount of estimated travel cost for all visits (can be absent when the agreement is still being built)",
+                        "description": "The dollar amount of estimated extra travel and mobilization costs for all visits (can be absent when the agreement is still\nbeing built)",
                         "format": "decimal"
                     },
                     "estimatedLaborCost": {
@@ -1304,14 +1303,16 @@
                 "enum": [
                     "Immediate",
                     "Deferred",
-                    "DeferredStraightLine"
+                    "DeferredStraightLine",
+                    "DeferredPerService"
                 ],
                 "type": "string",
                 "description": "",
                 "x-enumNames": [
                     "Immediate",
                     "Deferred",
-                    "DeferredStraightLine"
+                    "DeferredStraightLine",
+                    "DeferredPerService"
                 ]
             },
             "ServiceAgreements.V2.CancellationInvoiceMode": {
@@ -1729,7 +1730,7 @@
                             "number",
                             "null"
                         ],
-                        "description": "The dollar amount of estimated travel cost for all visits (can be absent when the agreement is still being built)",
+                        "description": "The dollar amount of estimated extra travel and mobilization costs for all visits (can be absent when the agreement is still\nbeing built)",
                         "format": "decimal"
                     },
                     "estimatedLaborCost": {
