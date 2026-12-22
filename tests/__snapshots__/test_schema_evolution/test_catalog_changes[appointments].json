@@ -210,7 +210,7 @@
         ]
       },
       "appointmentSummaries": {
-        "description": "Work performed summaries for this appointment. Private preview: available for specific accounts only.",
+        "description": "Work performed summaries for this appointment. Generally available.\nReturned only when the Work Summaries feature is enabled for the tenant.",
         "items": {
           "additionalProperties": false,
           "description": "Appointment summary (work performed log) response model\n            ",

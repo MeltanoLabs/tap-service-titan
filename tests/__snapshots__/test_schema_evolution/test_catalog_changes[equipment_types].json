@@ -33,6 +33,24 @@
     {
       "breadcrumb": [
         "properties",
+        "category"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "measurementUnit"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "createdOn"
       ],
       "metadata": {
@@ -77,6 +95,13 @@
           "null"
         ]
       },
+      "category": {
+        "description": "Category of an equipment type.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "createdOn": {
         "description": "Date/time (on UTC) when the equipment type was created",
         "format": "date-time",
@@ -89,6 +114,13 @@
         "description": "The unique identifier for the equipment type record",
         "format": "int64",
         "type": "integer"
+      },
+      "measurementUnit": {
+        "description": "Measurement unit for assets of an equipment type.",
+        "type": [
+          "string",
+          "null"
+        ]
       },
       "modifiedOn": {
         "description": "Date/time (on UTC) when the equipment type was modified",
@@ -110,6 +142,8 @@
       "name",
       "id",
       "active",
+      "category",
+      "measurementUnit",
       "createdOn",
       "modifiedOn"
     ],

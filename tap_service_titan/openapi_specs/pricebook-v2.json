@@ -52,7 +52,6 @@
                         "in": "query",
                         "description": "Values: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -294,7 +293,6 @@
                         "in": "query",
                         "description": "Category type\\\nValues: [Services, Materials]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Pricebook.V2.CategoryType"
@@ -307,7 +305,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -863,7 +860,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -1653,7 +1649,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -3258,7 +3253,9 @@
                                                     "id": 0,
                                                     "name": "string"
                                                 }
-                                            ]
+                                            ],
+                                            "allowDiscounts": true,
+                                            "allowMembershipDiscounts": true
                                         }
                                     ]
                                 }
@@ -3766,7 +3763,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -5359,6 +5355,8 @@
                                         "budgetCostCode": "string",
                                         "budgetCostType": "string",
                                         "isPriceLocked": true,
+                                        "allowDiscounts": true,
+                                        "allowMembershipDiscounts": true,
                                         "customId": "string"
                                     }
                                 ],
@@ -5788,6 +5786,8 @@
                                         "budgetCostCode": "string",
                                         "budgetCostType": "string",
                                         "isPriceLocked": true,
+                                        "allowDiscounts": true,
+                                        "allowMembershipDiscounts": true,
                                         "id": 0
                                     }
                                 ],
@@ -6211,7 +6211,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -6349,6 +6348,8 @@
                                                     "name": "string"
                                                 }
                                             ],
+                                            "allowDiscounts": true,
+                                            "allowMembershipDiscounts": true,
                                             "calculatedPrice": 0,
                                             "useStaticPrices": true
                                         }
@@ -6471,7 +6472,9 @@
                                 },
                                 "budgetCostCode": "string",
                                 "budgetCostType": "string",
-                                "isPriceLocked": true
+                                "isPriceLocked": true,
+                                "allowDiscounts": true,
+                                "allowMembershipDiscounts": true
                             }
                         }
                     }
@@ -6562,7 +6565,9 @@
                                             "id": 0,
                                             "name": "string"
                                         }
-                                    ]
+                                    ],
+                                    "allowDiscounts": true,
+                                    "allowMembershipDiscounts": true
                                 }
                             }
                         }
@@ -6730,6 +6735,8 @@
                                             "name": "string"
                                         }
                                     ],
+                                    "allowDiscounts": true,
+                                    "allowMembershipDiscounts": true,
                                     "calculatedPrice": 0,
                                     "useStaticPrices": true
                                 }
@@ -6879,7 +6886,9 @@
                                 },
                                 "budgetCostCode": "string",
                                 "budgetCostType": "string",
-                                "isPriceLocked": true
+                                "isPriceLocked": true,
+                                "allowDiscounts": true,
+                                "allowMembershipDiscounts": true
                             }
                         }
                     }
@@ -6970,7 +6979,9 @@
                                             "id": 0,
                                             "name": "string"
                                         }
-                                    ]
+                                    ],
+                                    "allowDiscounts": true,
+                                    "allowMembershipDiscounts": true
                                 }
                             }
                         }
@@ -10363,7 +10374,9 @@
                     "cost",
                     "createdOn",
                     "soldByCommission",
-                    "tags"
+                    "tags",
+                    "allowDiscounts",
+                    "allowMembershipDiscounts"
                 ],
                 "type": "object",
                 "properties": {
@@ -10597,6 +10610,14 @@
                             "$ref": "#/components/schemas/Pricebook.V2.ServiceTagResponse"
                         },
                         "description": "Conversion opportunity tags on this service (from tag types with conversion opportunity enabled).\nEmpty when the service has none."
+                    },
+                    "allowDiscounts": {
+                        "type": "boolean",
+                        "description": "Whether the service allows discounts to be applied to it."
+                    },
+                    "allowMembershipDiscounts": {
+                        "type": "boolean",
+                        "description": "Whether the service allows membership discounts to be applied to it."
                     }
                 },
                 "additionalProperties": false
@@ -12396,6 +12417,20 @@
                         ],
                         "description": "Whether the price is locked from editing"
                     },
+                    "allowDiscounts": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ],
+                        "description": "Whether the service allows discounts to be applied to it."
+                    },
+                    "allowMembershipDiscounts": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ],
+                        "description": "Whether the service allows membership discounts to be applied to it."
+                    },
                     "customId": {
                         "type": [
                             "string",
@@ -13426,6 +13461,8 @@
                     "budgetCostCode",
                     "budgetCostType",
                     "isPriceLocked",
+                    "allowDiscounts",
+                    "allowMembershipDiscounts",
                     "id"
                 ],
                 "type": "object",
@@ -13581,6 +13618,14 @@
                     "isPriceLocked": {
                         "type": "boolean",
                         "description": "Whether the price is locked from editing"
+                    },
+                    "allowDiscounts": {
+                        "type": "boolean",
+                        "description": "Whether the service allows discounts to be applied to it."
+                    },
+                    "allowMembershipDiscounts": {
+                        "type": "boolean",
+                        "description": "Whether the service allows membership discounts to be applied to it."
                     },
                     "id": {
                         "type": "integer",
@@ -14319,7 +14364,9 @@
                     "cost",
                     "createdOn",
                     "soldByCommission",
-                    "tags"
+                    "tags",
+                    "allowDiscounts",
+                    "allowMembershipDiscounts"
                 ],
                 "type": "object",
                 "properties": {
@@ -14553,6 +14600,14 @@
                             "$ref": "#/components/schemas/Pricebook.V2.ServiceTagResponse"
                         },
                         "description": "Conversion opportunity tags on this service (from tag types with conversion opportunity enabled).\nEmpty when the service has none."
+                    },
+                    "allowDiscounts": {
+                        "type": "boolean",
+                        "description": "Whether the service allows discounts to be applied to it."
+                    },
+                    "allowMembershipDiscounts": {
+                        "type": "boolean",
+                        "description": "Whether the service allows membership discounts to be applied to it."
                     },
                     "calculatedPrice": {
                         "type": [
@@ -14597,7 +14652,9 @@
                     "cost",
                     "createdOn",
                     "soldByCommission",
-                    "tags"
+                    "tags",
+                    "allowDiscounts",
+                    "allowMembershipDiscounts"
                 ],
                 "type": "object",
                 "properties": {
@@ -14831,6 +14888,14 @@
                             "$ref": "#/components/schemas/Pricebook.V2.ServiceTagResponse"
                         },
                         "description": "Conversion opportunity tags on this service (from tag types with conversion opportunity enabled).\nEmpty when the service has none."
+                    },
+                    "allowDiscounts": {
+                        "type": "boolean",
+                        "description": "Whether the service allows discounts to be applied to it."
+                    },
+                    "allowMembershipDiscounts": {
+                        "type": "boolean",
+                        "description": "Whether the service allows membership discounts to be applied to it."
                     }
                 },
                 "additionalProperties": false
@@ -15068,6 +15133,20 @@
                             "null"
                         ],
                         "description": "Whether the price is locked from editing"
+                    },
+                    "allowDiscounts": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ],
+                        "description": "Whether the service allows discounts to be applied to it."
+                    },
+                    "allowMembershipDiscounts": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ],
+                        "description": "Whether the service allows membership discounts to be applied to it."
                     }
                 },
                 "additionalProperties": false
@@ -15226,6 +15305,14 @@
                     "isPriceLocked": {
                         "type": "boolean",
                         "description": "Whether the price is locked from editing"
+                    },
+                    "allowDiscounts": {
+                        "type": "boolean",
+                        "description": "Whether the service allows discounts to be applied to it."
+                    },
+                    "allowMembershipDiscounts": {
+                        "type": "boolean",
+                        "description": "Whether the service allows membership discounts to be applied to it."
                     }
                 },
                 "additionalProperties": false

@@ -243,6 +243,15 @@
     {
       "breadcrumb": [
         "properties",
+        "costingIntent"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "createdOn"
       ],
       "metadata": {
@@ -363,6 +372,13 @@
         "format": "int64",
         "type": [
           "integer",
+          "null"
+        ]
+      },
+      "costingIntent": {
+        "description": "",
+        "type": [
+          "string",
           "null"
         ]
       },
@@ -508,6 +524,13 @@
                 "null"
               ]
             },
+            "isInventory": {
+              "description": "Whether the line is an inventory line. All lines of a JobDirect purchase order are non-inventory.",
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
             "modifiedOn": {
               "description": "last time transfer item was modified date",
               "format": "date-time",
@@ -636,7 +659,8 @@
             "total",
             "serialNumbers",
             "status",
-            "chargeable"
+            "chargeable",
+            "isInventory"
           ],
           "type": [
             "object",
@@ -835,6 +859,7 @@
       "shipTo",
       "vendorDocumentNumber",
       "date",
+      "costingIntent",
       "createdOn",
       "modifiedOn",
       "total",
