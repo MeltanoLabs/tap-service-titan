@@ -351,6 +351,15 @@
       }
     },
     {
+      "breadcrumb": [
+        "properties",
+        "postDate"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
       "breadcrumb": [],
       "metadata": {
         "inclusion": "available",
@@ -597,6 +606,14 @@
         "format": "decimal",
         "type": [
           "number",
+          "null"
+        ]
+      },
+      "postDate": {
+        "description": "The date the transaction was posted on.",
+        "format": "date-time",
+        "type": [
+          "string",
           "null"
         ]
       },

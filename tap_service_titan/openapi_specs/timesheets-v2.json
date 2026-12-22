@@ -101,7 +101,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -723,7 +722,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -998,7 +996,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"

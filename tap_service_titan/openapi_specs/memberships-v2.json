@@ -55,7 +55,6 @@
                         "in": "query",
                         "description": "Filters by membership status\\\nValues: [Active, Suspended, Expired, Canceled, Deleted]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Memberships.V2.MembershipStatus"
@@ -77,7 +76,6 @@
                         "in": "query",
                         "description": "Filters by membership billing frequency\\\nValues: [OneTime, Monthly, EveryOtherMonth, Quarterly, BiAnnual, Annual]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Memberships.V2.MembershipRecurrenceType"
@@ -90,7 +88,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -2090,7 +2087,6 @@
                         "in": "query",
                         "description": "Follow up status \\\nValues: [NotAttempted, Unreachable, Contacted, Won, Dismissed]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Memberships.V2.OpportunityStatus"
@@ -2485,7 +2481,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -2966,7 +2961,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -2988,7 +2982,6 @@
                         "in": "query",
                         "description": "Filters by membership billing frequency\\\nValues: [OneTime, Monthly, EveryOtherMonth, Quarterly, BiAnnual, Annual]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Memberships.V2.MembershipRecurrenceType"
@@ -3565,7 +3558,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -3689,7 +3681,6 @@
                         "in": "query",
                         "description": "Filters by recurrence type\\\nValues: [Weekly, Monthly, Seasonal, Daily, NthWeekdayOfMonth]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Memberships.V2.ServiceRecurrenceType"
@@ -3702,7 +3693,6 @@
                         "in": "query",
                         "description": "Filters by duration type\\\nValues: [Continuous, NumberOfVisits]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/Memberships.V2.ServiceRecurrenceDuration"
@@ -3715,7 +3705,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"

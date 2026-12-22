@@ -182,7 +182,6 @@
                         "in": "query",
                         "description": "Values: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"

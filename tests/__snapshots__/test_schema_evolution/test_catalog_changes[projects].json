@@ -404,7 +404,7 @@
         ]
       },
       "projectManagerIds": {
-        "description": "IDs of project managers for the project.",
+        "description": "IDs of project managers for the project. Each ID is an employee ID or a technician ID.",
         "items": {
           "format": "int64",
           "type": "integer"

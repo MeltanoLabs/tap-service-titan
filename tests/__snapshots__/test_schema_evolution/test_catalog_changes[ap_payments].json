@@ -302,6 +302,15 @@
     {
       "breadcrumb": [
         "properties",
+        "orgUnitIds"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "vendor"
       ],
       "metadata": {
@@ -374,6 +383,15 @@
       "breadcrumb": [
         "properties",
         "customFields"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "postDate"
       ],
       "metadata": {
         "inclusion": "available"
@@ -626,6 +644,25 @@
           "null"
         ]
       },
+      "orgUnitIds": {
+        "description": "IDs of the org units of the bills the payment pays: each bill's own org unit, or its business unit's org unit when\nit has none",
+        "items": {
+          "format": "guid",
+          "type": "string"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "postDate": {
+        "description": "The date the transaction was posted on.",
+        "format": "date-time",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "printCheck": {
         "type": [
           "boolean",
@@ -701,6 +738,14 @@
                 "integer",
                 "null"
               ]
+            },
+            "orgUnitId": {
+              "description": "ID of the org unit of the split's bill: the bill's own org unit, or its business unit's org unit when it has none",
+              "format": "guid",
+              "type": [
+                "string",
+                "null"
+              ]
             }
           },
           "required": [
@@ -767,6 +812,7 @@
       "amount",
       "status",
       "syncStatus",
+      "orgUnitIds",
       "splits"
     ],
     "type": "object"

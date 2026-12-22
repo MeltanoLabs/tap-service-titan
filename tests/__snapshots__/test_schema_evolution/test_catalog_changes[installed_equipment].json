@@ -149,6 +149,15 @@
     {
       "breadcrumb": [
         "properties",
+        "isInstalledOnEstimated"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
         "createdOn"
       ],
       "metadata": {
@@ -318,6 +327,64 @@
       }
     },
     {
+      "breadcrumb": [
+        "properties",
+        "capacity"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "capacity",
+        "properties",
+        "value"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "capacity",
+        "properties",
+        "unit"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "capacitySource"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "serviceAreaIds"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
+      "breadcrumb": [
+        "properties",
+        "physicalLocationAreaId"
+      ],
+      "metadata": {
+        "inclusion": "available"
+      }
+    },
+    {
       "breadcrumb": [],
       "metadata": {
         "inclusion": "available",
@@ -352,6 +419,42 @@
         ]
       },
       "barcodeId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "capacity": {
+        "additionalProperties": false,
+        "description": "Capacity amount and unit returned on installed equipment reads.",
+        "properties": {
+          "unit": {
+            "description": "Measurement unit for assets of an equipment type.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "description": "Capacity amount.",
+            "format": "decimal",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ],
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "capacitySource": {
+        "description": "Where an installed equipment capacity came from.\nNumeric values match the stored source for Manual, Import, and PropertyIntel.\nNull is used when there is no capacity, so this enum has no zero value.",
         "type": [
           "string",
           "null"
@@ -448,6 +551,13 @@
           "null"
         ]
       },
+      "isInstalledOnEstimated": {
+        "description": "Whether InstalledOn is an estimate rather than a confirmed date.\nfalse means the date is actual. Always false when the Estimated Installed On Date feature is off.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "locationId": {
         "format": "int64",
         "type": [
@@ -536,6 +646,14 @@
           "null"
         ]
       },
+      "physicalLocationAreaId": {
+        "description": "Location area where the asset is installed. Null when it has none.",
+        "format": "int64",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
       "predictedReplacementDate": {
         "format": "date",
         "type": [
@@ -553,6 +671,17 @@
       "serialNumber": {
         "type": [
           "string",
+          "null"
+        ]
+      },
+      "serviceAreaIds": {
+        "description": "Location areas this asset serves. Empty when it serves none.",
+        "items": {
+          "format": "int64",
+          "type": "integer"
+        },
+        "type": [
+          "array",
           "null"
         ]
       },
@@ -687,6 +816,7 @@
       "locationId",
       "customerId",
       "name",
+      "isInstalledOnEstimated",
       "createdOn",
       "modifiedOn",
       "serialNumber",
@@ -694,7 +824,8 @@
       "manufacturer",
       "model",
       "cost",
-      "status"
+      "status",
+      "serviceAreaIds"
     ],
     "type": "object"
   },

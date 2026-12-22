@@ -125,7 +125,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -383,6 +382,166 @@
                         "apiKeyHeader": [],
                         "oauth": [
                             "tn.eqs.equipmentsystems:w"
+                        ]
+                    }
+                ]
+            }
+        },
+        "/tenant/{tenant}/equipment-systems/custom-field-types": {
+            "get": {
+                "tags": [
+                    "EquipmentSystems"
+                ],
+                "summary": "Gets a list of custom field types available for equipment systems",
+                "operationId": "EquipmentSystems_GetCustomFieldTypes",
+                "parameters": [
+                    {
+                        "name": "tenant",
+                        "in": "path",
+                        "description": "Tenant ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "pageSize",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "descending",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "createdBefore",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "createdOnOrAfter",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "modifiedBefore",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "modifiedOnOrAfter",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        }
+                    },
+                    {
+                        "name": "sortBy",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The request has succeeded",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LocationEquipment.Repositories.Types.RepositoryPageResult_Of_LocationEquipment.CustomFieldTypeModel"
+                                },
+                                "example": {
+                                    "page": 0,
+                                    "pageSize": 0,
+                                    "hasMore": true,
+                                    "data": [
+                                        {
+                                            "id": 0,
+                                            "name": "string",
+                                            "dataType": "Text",
+                                            "dataTypeOptions": [
+                                                "string"
+                                            ],
+                                            "createdOn": "string",
+                                            "modifiedOn": "string"
+                                        }
+                                    ],
+                                    "totalCount": 0
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "The request cannot be processed, check validation errors or request format",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponse"
+                                },
+                                "example": {
+                                    "type": "string",
+                                    "title": "string",
+                                    "status": 0,
+                                    "traceId": "string",
+                                    "errors": {},
+                                    "data": {}
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Provided authentication is insufficient to grant access",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ApiErrorResponse"
+                                },
+                                "example": {
+                                    "type": "string",
+                                    "title": "string",
+                                    "status": 0,
+                                    "traceId": "string",
+                                    "errors": {},
+                                    "data": {}
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKeyHeader": [],
+                        "oauth": [
+                            "tn.eqs.equipmentsystems:r"
                         ]
                     }
                 ]
@@ -1206,7 +1365,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -1233,6 +1391,8 @@
                                             "id": 0,
                                             "name": "string",
                                             "active": true,
+                                            "category": {},
+                                            "measurementUnit": {},
                                             "createdOn": "string",
                                             "modifiedOn": "string"
                                         }
@@ -1294,7 +1454,9 @@
                                 "$ref": "#/components/schemas/EquipmentSystems.V2.EquipmentTypeCreateRequest"
                             },
                             "example": {
-                                "name": "string"
+                                "name": "string",
+                                "category": {},
+                                "measurementUnit": {}
                             }
                         }
                     }
@@ -1311,6 +1473,8 @@
                                     "id": 0,
                                     "name": "string",
                                     "active": true,
+                                    "category": {},
+                                    "measurementUnit": {},
                                     "createdOn": "string",
                                     "modifiedOn": "string"
                                 }
@@ -1404,6 +1568,8 @@
                                     "id": 0,
                                     "name": "string",
                                     "active": true,
+                                    "category": {},
+                                    "measurementUnit": {},
                                     "createdOn": "string",
                                     "modifiedOn": "string"
                                 }
@@ -1491,7 +1657,9 @@
                             },
                             "example": {
                                 "name": "string",
-                                "active": true
+                                "active": true,
+                                "category": {},
+                                "measurementUnit": {}
                             }
                         }
                     }
@@ -1508,6 +1676,8 @@
                                     "id": 0,
                                     "name": "string",
                                     "active": true,
+                                    "category": {},
+                                    "measurementUnit": {},
                                     "createdOn": "string",
                                     "modifiedOn": "string"
                                 }
@@ -1643,6 +1813,7 @@
                                                 "name": "string"
                                             },
                                             "installedOn": "string",
+                                            "isInstalledOnEstimated": true,
                                             "createdOn": "string",
                                             "modifiedOn": "string",
                                             "serialNumber": "string",
@@ -1679,7 +1850,16 @@
                                             "actualReplacementDate": "string",
                                             "manufacturedOn": "string",
                                             "predictedReplacementMonths": 0,
-                                            "predictedReplacementDate": "string"
+                                            "predictedReplacementDate": "string",
+                                            "capacity": {
+                                                "value": 0,
+                                                "unit": {}
+                                            },
+                                            "capacitySource": {},
+                                            "serviceAreaIds": [
+                                                0
+                                            ],
+                                            "physicalLocationAreaId": 0
                                         }
                                     ]
                                 }
@@ -1850,6 +2030,7 @@
                     "InstalledEquipmentBulk"
                 ],
                 "summary": "Creates up to 1000 installed equipment records in a single atomic batch.\nThe entire batch is rolled back if any item is invalid.",
+                "description": "Request validation runs first and rejects the body with its own 400, for example for a unit name that doesn't\nexist (NotAUnit), an empty list or more than 1000 items. Items are then checked in two passes. The first\npass runs before anything is mapped or saved: if any item is null or has a capacity unit that can't be stored\n(Unknown), the batch is rejected with a 400 that lists only those items. The per-item checks of the second\npass, such as a unit that doesn't match the equipment type, run only when the first pass finds nothing, so their\nerrors appear after the client fixes the first errors and resubmits.",
                 "operationId": "InstalledEquipmentBulk_Create",
                 "parameters": [
                     {
@@ -1877,6 +2058,7 @@
                                         "equipmentTypeId": 0,
                                         "status": {},
                                         "installedOn": "string",
+                                        "isInstalledOnEstimated": true,
                                         "actualReplacementDate": "string",
                                         "manufacturedOn": "string",
                                         "serialNumber": "string",
@@ -1910,6 +2092,14 @@
                                         "parent": {
                                             "id": 0,
                                             "type": {}
+                                        },
+                                        "physicalLocationAreaId": 0,
+                                        "serviceAreaIds": [
+                                            0
+                                        ],
+                                        "capacity": {
+                                            "value": 0,
+                                            "unit": {}
                                         }
                                     }
                                 ]
@@ -1945,6 +2135,7 @@
                                                 "name": "string"
                                             },
                                             "installedOn": "string",
+                                            "isInstalledOnEstimated": true,
                                             "createdOn": "string",
                                             "modifiedOn": "string",
                                             "serialNumber": "string",
@@ -1982,6 +2173,15 @@
                                             "manufacturedOn": "string",
                                             "predictedReplacementMonths": 0,
                                             "predictedReplacementDate": "string",
+                                            "capacity": {
+                                                "value": 0,
+                                                "unit": {}
+                                            },
+                                            "capacitySource": {},
+                                            "serviceAreaIds": [
+                                                0
+                                            ],
+                                            "physicalLocationAreaId": 0,
                                             "attachments": [
                                                 {
                                                     "alias": "string",
@@ -1997,7 +2197,7 @@
                         }
                     },
                     "400": {
-                        "description": "The request cannot be processed, check validation errors or request format",
+                        "description": "\n            For items that fail either pass: ErrorCode ValidationError, with an errors map keyed by\n            item, such as installedEquipment[0] (\"Item at index 0 is required.\") or installedEquipment[1].capacity\n            (\"Capacity unit 'Unknown' is not supported.\"). Single create and PATCH report an Unknown unit differently,\n            as ErrorCode InvalidEnumValueException with that message as the title.\n            ",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -2150,7 +2350,6 @@
                         "in": "query",
                         "description": "What kind of items should be returned (only active items will be returned by default)\\\nValues: [True, Any, False]",
                         "schema": {
-                            "type": "string",
                             "oneOf": [
                                 {
                                     "$ref": "#/components/schemas/ActiveRequestArg"
@@ -2226,6 +2425,7 @@
                                                 "name": "string"
                                             },
                                             "installedOn": "string",
+                                            "isInstalledOnEstimated": true,
                                             "createdOn": "string",
                                             "modifiedOn": "string",
                                             "serialNumber": "string",
@@ -2262,7 +2462,16 @@
                                             "actualReplacementDate": "string",
                                             "manufacturedOn": "string",
                                             "predictedReplacementMonths": 0,
-                                            "predictedReplacementDate": "string"
+                                            "predictedReplacementDate": "string",
+                                            "capacity": {
+                                                "value": 0,
+                                                "unit": {}
+                                            },
+                                            "capacitySource": {},
+                                            "serviceAreaIds": [
+                                                0
+                                            ],
+                                            "physicalLocationAreaId": 0
                                         }
                                     ]
                                 }
@@ -2301,6 +2510,7 @@
                 "tags": [
                     "InstalledEquipment"
                 ],
+                "summary": "Creates one installed equipment record.",
                 "operationId": "InstalledEquipment_Create",
                 "parameters": [
                     {
@@ -2326,6 +2536,7 @@
                                 "equipmentTypeId": 0,
                                 "status": {},
                                 "installedOn": "string",
+                                "isInstalledOnEstimated": true,
                                 "actualReplacementDate": "string",
                                 "manufacturedOn": "string",
                                 "serialNumber": "string",
@@ -2359,6 +2570,14 @@
                                 "parent": {
                                     "id": 0,
                                     "type": {}
+                                },
+                                "physicalLocationAreaId": 0,
+                                "serviceAreaIds": [
+                                    0
+                                ],
+                                "capacity": {
+                                    "value": 0,
+                                    "unit": {}
                                 }
                             }
                         }
@@ -2390,6 +2609,7 @@
                                         "name": "string"
                                     },
                                     "installedOn": "string",
+                                    "isInstalledOnEstimated": true,
                                     "createdOn": "string",
                                     "modifiedOn": "string",
                                     "serialNumber": "string",
@@ -2427,6 +2647,15 @@
                                     "manufacturedOn": "string",
                                     "predictedReplacementMonths": 0,
                                     "predictedReplacementDate": "string",
+                                    "capacity": {
+                                        "value": 0,
+                                        "unit": {}
+                                    },
+                                    "capacitySource": {},
+                                    "serviceAreaIds": [
+                                        0
+                                    ],
+                                    "physicalLocationAreaId": 0,
                                     "attachments": [
                                         {
                                             "alias": "string",
@@ -2440,7 +2669,7 @@
                         }
                     },
                     "400": {
-                        "description": "The request cannot be processed, check validation errors or request format",
+                        "description": "\n            A capacity unit that can't be stored (Unknown) is rejected before anything is saved, as ErrorCode\n            InvalidEnumValueException with the title \"Capacity unit 'Unknown' is not supported.\" Bulk create reports\n            the same unit as ValidationError with a per-item errors map instead.\n            ",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -2557,6 +2786,7 @@
                                         "name": "string"
                                     },
                                     "installedOn": "string",
+                                    "isInstalledOnEstimated": true,
                                     "createdOn": "string",
                                     "modifiedOn": "string",
                                     "serialNumber": "string",
@@ -2594,6 +2824,15 @@
                                     "manufacturedOn": "string",
                                     "predictedReplacementMonths": 0,
                                     "predictedReplacementDate": "string",
+                                    "capacity": {
+                                        "value": 0,
+                                        "unit": {}
+                                    },
+                                    "capacitySource": {},
+                                    "serviceAreaIds": [
+                                        0
+                                    ],
+                                    "physicalLocationAreaId": 0,
                                     "attachments": [
                                         {
                                             "alias": "string",
@@ -2656,6 +2895,7 @@
                 "tags": [
                     "InstalledEquipment"
                 ],
+                "summary": "Updates the fields sent for one installed equipment record.",
                 "operationId": "InstalledEquipment_Update",
                 "parameters": [
                     {
@@ -2689,6 +2929,7 @@
                                 "equipmentTypeId": 0,
                                 "status": "Installed",
                                 "installedOn": "string",
+                                "isInstalledOnEstimated": true,
                                 "actualReplacementDate": "string",
                                 "manufacturedOn": "string",
                                 "serialNumber": "string",
@@ -2723,6 +2964,14 @@
                                 "parent": {
                                     "id": 0,
                                     "type": {}
+                                },
+                                "physicalLocationAreaId": 0,
+                                "serviceAreaIds": [
+                                    0
+                                ],
+                                "capacity": {
+                                    "value": 0,
+                                    "unit": {}
                                 }
                             }
                         }
@@ -2754,6 +3003,7 @@
                                         "name": "string"
                                     },
                                     "installedOn": "string",
+                                    "isInstalledOnEstimated": true,
                                     "createdOn": "string",
                                     "modifiedOn": "string",
                                     "serialNumber": "string",
@@ -2791,6 +3041,15 @@
                                     "manufacturedOn": "string",
                                     "predictedReplacementMonths": 0,
                                     "predictedReplacementDate": "string",
+                                    "capacity": {
+                                        "value": 0,
+                                        "unit": {}
+                                    },
+                                    "capacitySource": {},
+                                    "serviceAreaIds": [
+                                        0
+                                    ],
+                                    "physicalLocationAreaId": 0,
                                     "attachments": [
                                         {
                                             "alias": "string",
@@ -2804,7 +3063,7 @@
                         }
                     },
                     "400": {
-                        "description": "The request cannot be processed, check validation errors or request format",
+                        "description": "\n            A capacity unit that can't be stored (Unknown) is rejected before anything is saved, as ErrorCode\n            InvalidEnumValueException with the title \"Capacity unit 'Unknown' is not supported.\"\n            ",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -3139,7 +3398,9 @@
                                             "dataType": "Text",
                                             "dataTypeOptions": [
                                                 "string"
-                                            ]
+                                            ],
+                                            "createdOn": "string",
+                                            "modifiedOn": "string"
                                         }
                                     ],
                                     "totalCount": 0
@@ -3179,53 +3440,6 @@
     },
     "components": {
         "schemas": {
-            "ApiErrorResponse": {
-                "required": [
-                    "type",
-                    "title",
-                    "status",
-                    "traceId",
-                    "errors",
-                    "data"
-                ],
-                "type": "object",
-                "properties": {
-                    "type": {
-                        "type": "string",
-                        "description": "A URI reference that identifies the problem type"
-                    },
-                    "title": {
-                        "type": "string",
-                        "description": "A short, human-readable summary of the problem type"
-                    },
-                    "status": {
-                        "type": "integer",
-                        "description": "The HTTP status code generated by server",
-                        "format": "int32"
-                    },
-                    "traceId": {
-                        "type": "string",
-                        "description": "Internal trace ID for advanced diagnostics"
-                    },
-                    "errors": {
-                        "type": "object",
-                        "additionalProperties": {
-                            "type": "array",
-                            "items": {
-                                "type": "string"
-                            }
-                        },
-                        "description": "Provides more details about errors occurred, which can potentially be used for visual display"
-                    },
-                    "data": {
-                        "type": "object",
-                        "additionalProperties": {},
-                        "description": "Provides additional data, intended for programmatical usage"
-                    }
-                },
-                "additionalProperties": false,
-                "description": "Detailed error response, following RFC 7807 recommendations (https://tools.ietf.org/html/rfc7807)."
-            },
             "PaginatedResponse_Of_EquipmentSystems.V2.EquipmentSystemResponse": {
                 "required": [
                     "page",
@@ -3435,6 +3649,53 @@
                 },
                 "additionalProperties": false
             },
+            "ApiErrorResponse": {
+                "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "traceId",
+                    "errors",
+                    "data"
+                ],
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "description": "A URI reference that identifies the problem type"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "A short, human-readable summary of the problem type"
+                    },
+                    "status": {
+                        "type": "integer",
+                        "description": "The HTTP status code generated by server",
+                        "format": "int32"
+                    },
+                    "traceId": {
+                        "type": "string",
+                        "description": "Internal trace ID for advanced diagnostics"
+                    },
+                    "errors": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        },
+                        "description": "Provides more details about errors occurred, which can potentially be used for visual display"
+                    },
+                    "data": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "description": "Provides additional data, intended for programmatical usage"
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Detailed error response, following RFC 7807 recommendations (https://tools.ietf.org/html/rfc7807)."
+            },
             "ActiveRequestArg": {
                 "enum": [
                     "True",
@@ -3447,6 +3708,100 @@
                     "True",
                     "Any",
                     "False"
+                ]
+            },
+            "LocationEquipment.Repositories.Types.RepositoryPageResult_Of_LocationEquipment.CustomFieldTypeModel": {
+                "required": [
+                    "page",
+                    "pageSize",
+                    "hasMore",
+                    "data"
+                ],
+                "type": "object",
+                "properties": {
+                    "page": {
+                        "type": "integer",
+                        "description": "Page number, starting from 1.",
+                        "format": "int32"
+                    },
+                    "pageSize": {
+                        "type": "integer",
+                        "description": "The number of items per page.",
+                        "format": "int32"
+                    },
+                    "hasMore": {
+                        "type": "boolean",
+                        "description": "Indicates whether there are more items available beyond the current page."
+                    },
+                    "data": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LocationEquipment.CustomFieldTypeModel"
+                        },
+                        "description": "The list of items on the current page."
+                    },
+                    "totalCount": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Optional total count of items across all pages.",
+                        "format": "int32"
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Implementation of a paginated result for repository queries."
+            },
+            "LocationEquipment.CustomFieldTypeModel": {
+                "required": [
+                    "id",
+                    "name",
+                    "dataType",
+                    "dataTypeOptions",
+                    "createdOn",
+                    "modifiedOn"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "dataType": {
+                        "$ref": "#/components/schemas/CustomFieldDataType"
+                    },
+                    "dataTypeOptions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "createdOn": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "modifiedOn": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "CustomFieldDataType": {
+                "enum": [
+                    "Text",
+                    "Dropdown",
+                    "Numeric"
+                ],
+                "type": "string",
+                "description": "",
+                "x-enumNames": [
+                    "Text",
+                    "Dropdown",
+                    "Numeric"
                 ]
             },
             "EquipmentSystems.V2.EquipmentSystemDetailedResponse": {
@@ -3770,6 +4125,8 @@
                     "name",
                     "id",
                     "active",
+                    "category",
+                    "measurementUnit",
                     "createdOn",
                     "modifiedOn"
                 ],
@@ -3788,6 +4145,22 @@
                         "type": "boolean",
                         "description": "Indicates if this equipment type is active"
                     },
+                    "category": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.EquipmentTypeCategory"
+                            }
+                        ],
+                        "description": "EquipmentTypeCategory of the equipment type.\nReturned as stored, also when equipment type categories are turned off for the tenant"
+                    },
+                    "measurementUnit": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.MeasurementUnit"
+                            }
+                        ],
+                        "description": "Unit that assets of this type are measured in. None when the type has no unit"
+                    },
                     "createdOn": {
                         "type": "string",
                         "description": "Date/time (on UTC) when the equipment type was created",
@@ -3802,6 +4175,188 @@
                 "additionalProperties": false,
                 "description": "Represents an equipment type in the API responses.\nEquipment types categorize and classify equipment items within the system."
             },
+            "EquipmentSystems.V2.EquipmentTypeCategory": {
+                "enum": [
+                    "Equipment",
+                    "PropertyFeature",
+                    "BodyOfWater",
+                    "Unknown"
+                ],
+                "type": "string",
+                "description": "Category of an equipment type.",
+                "x-enumNames": [
+                    "Equipment",
+                    "PropertyFeature",
+                    "BodyOfWater",
+                    "Unknown"
+                ]
+            },
+            "EquipmentSystems.V2.MeasurementUnit": {
+                "enum": [
+                    "None",
+                    "Ton",
+                    "Btu",
+                    "Gallons",
+                    "Inches",
+                    "CubicFtPerMin",
+                    "Watts",
+                    "KiloWatts",
+                    "Mw",
+                    "Kva",
+                    "Gpm",
+                    "Gph",
+                    "Rpm",
+                    "V",
+                    "A",
+                    "Hz",
+                    "Hours",
+                    "Cycles",
+                    "Percent",
+                    "Pf",
+                    "Ft",
+                    "Ppm",
+                    "Ph",
+                    "Hp",
+                    "Mbh",
+                    "Points",
+                    "Zones",
+                    "DeltaT",
+                    "PoundsPerHr",
+                    "Psi",
+                    "PsiPerSec",
+                    "Lb",
+                    "CubicFeet",
+                    "GpmPerSqFeet",
+                    "Fahrenheit",
+                    "Heads",
+                    "Units",
+                    "Devices",
+                    "Each",
+                    "LinearFeet",
+                    "ThousandLinearFeet",
+                    "Miles",
+                    "SquareFeet",
+                    "SquareYards",
+                    "ThousandSquareFeet",
+                    "Acres",
+                    "SquareInches",
+                    "SquareMiles",
+                    "CubicYards",
+                    "Millimeters",
+                    "Centimeters",
+                    "Meters",
+                    "Kilometers",
+                    "SquareCentimeters",
+                    "SquareMeters",
+                    "SquareKilometers",
+                    "Hectares",
+                    "CubicMeters",
+                    "Liters",
+                    "Kiloliters",
+                    "LitersPerMin",
+                    "LitersPerHr",
+                    "LitersPerSec",
+                    "CubicMetersPerHr",
+                    "CubicMetersPerMin",
+                    "LitersPerSecPerSqMeter",
+                    "Kilojoules",
+                    "KilojoulesPerHr",
+                    "MegajoulesPerHr",
+                    "KilowattsPerSqMeter",
+                    "Pascals",
+                    "Kilopascals",
+                    "Bar",
+                    "Celsius",
+                    "Kelvin",
+                    "Grams",
+                    "Kilograms",
+                    "KilogramsPerHr",
+                    "Unknown"
+                ],
+                "type": "string",
+                "description": "Measurement unit for assets of an equipment type.",
+                "x-enumNames": [
+                    "None",
+                    "Ton",
+                    "Btu",
+                    "Gallons",
+                    "Inches",
+                    "CubicFtPerMin",
+                    "Watts",
+                    "KiloWatts",
+                    "Mw",
+                    "Kva",
+                    "Gpm",
+                    "Gph",
+                    "Rpm",
+                    "V",
+                    "A",
+                    "Hz",
+                    "Hours",
+                    "Cycles",
+                    "Percent",
+                    "Pf",
+                    "Ft",
+                    "Ppm",
+                    "Ph",
+                    "Hp",
+                    "Mbh",
+                    "Points",
+                    "Zones",
+                    "DeltaT",
+                    "PoundsPerHr",
+                    "Psi",
+                    "PsiPerSec",
+                    "Lb",
+                    "CubicFeet",
+                    "GpmPerSqFeet",
+                    "Fahrenheit",
+                    "Heads",
+                    "Units",
+                    "Devices",
+                    "Each",
+                    "LinearFeet",
+                    "ThousandLinearFeet",
+                    "Miles",
+                    "SquareFeet",
+                    "SquareYards",
+                    "ThousandSquareFeet",
+                    "Acres",
+                    "SquareInches",
+                    "SquareMiles",
+                    "CubicYards",
+                    "Millimeters",
+                    "Centimeters",
+                    "Meters",
+                    "Kilometers",
+                    "SquareCentimeters",
+                    "SquareMeters",
+                    "SquareKilometers",
+                    "Hectares",
+                    "CubicMeters",
+                    "Liters",
+                    "Kiloliters",
+                    "LitersPerMin",
+                    "LitersPerHr",
+                    "LitersPerSec",
+                    "CubicMetersPerHr",
+                    "CubicMetersPerMin",
+                    "LitersPerSecPerSqMeter",
+                    "Kilojoules",
+                    "KilojoulesPerHr",
+                    "MegajoulesPerHr",
+                    "KilowattsPerSqMeter",
+                    "Pascals",
+                    "Kilopascals",
+                    "Bar",
+                    "Celsius",
+                    "Kelvin",
+                    "Grams",
+                    "Kilograms",
+                    "KilogramsPerHr",
+                    "Unknown"
+                ]
+            },
             "EquipmentSystems.V2.EquipmentTypeCreateRequest": {
                 "required": [
                     "name"
@@ -3811,6 +4366,28 @@
                     "name": {
                         "type": "string",
                         "description": "Equipment type name"
+                    },
+                    "category": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.EquipmentTypeCategory"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Category. Omitted creates stay Equipment."
+                    },
+                    "measurementUnit": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.MeasurementUnit"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Measurement unit. Omitted creates stay None."
                     }
                 },
                 "additionalProperties": false,
@@ -3826,6 +4403,22 @@
                     "active": {
                         "type": "boolean",
                         "description": "Whether the equipment type is active"
+                    },
+                    "category": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.EquipmentTypeCategory"
+                            }
+                        ],
+                        "description": "Category. Omitted leaves the stored category unchanged."
+                    },
+                    "measurementUnit": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.MeasurementUnit"
+                            }
+                        ],
+                        "description": "Measurement unit. Omitted leaves the stored unit unchanged."
                     }
                 },
                 "additionalProperties": false,
@@ -3861,6 +4454,7 @@
                     "locationId",
                     "customerId",
                     "name",
+                    "isInstalledOnEstimated",
                     "createdOn",
                     "modifiedOn",
                     "serialNumber",
@@ -3868,7 +4462,8 @@
                     "manufacturer",
                     "model",
                     "cost",
-                    "status"
+                    "status",
+                    "serviceAreaIds"
                 ],
                 "type": "object",
                 "properties": {
@@ -3937,6 +4532,10 @@
                             "null"
                         ],
                         "format": "date-time"
+                    },
+                    "isInstalledOnEstimated": {
+                        "type": "boolean",
+                        "description": "Whether InstalledOn is an estimate rather than a confirmed date.\nfalse means the date is actual. Always false when the Estimated Installed On Date feature is off."
                     },
                     "createdOn": {
                         "type": "string",
@@ -4044,6 +4643,44 @@
                             "null"
                         ],
                         "format": "date"
+                    },
+                    "capacity": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.InstalledEquipmentCapacityResponse"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Stored capacity. Null when the asset has none."
+                    },
+                    "capacitySource": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.InstalledEquipmentCapacitySource"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Where the capacity came from. Null when the asset has no capacity."
+                    },
+                    "serviceAreaIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "description": "Location areas this asset serves. Empty when it serves none."
+                    },
+                    "physicalLocationAreaId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Location area where the asset is installed. Null when it has none.",
+                        "format": "int64"
                     }
                 },
                 "additionalProperties": false
@@ -4117,6 +4754,44 @@
                     "Replaced"
                 ]
             },
+            "EquipmentSystems.V2.InstalledEquipmentCapacityResponse": {
+                "required": [
+                    "value",
+                    "unit"
+                ],
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "number",
+                        "description": "Capacity amount.",
+                        "format": "decimal"
+                    },
+                    "unit": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.MeasurementUnit"
+                            }
+                        ],
+                        "description": "Capacity unit."
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Capacity amount and unit returned on installed equipment reads."
+            },
+            "EquipmentSystems.V2.InstalledEquipmentCapacitySource": {
+                "enum": [
+                    "Manual",
+                    "Import",
+                    "PropertyIntel"
+                ],
+                "type": "string",
+                "description": "Where an installed equipment capacity came from.\nNumeric values match the stored source for Manual, Import, and PropertyIntel.\nNull is used when there is no capacity, so this enum has no zero value.",
+                "x-enumNames": [
+                    "Manual",
+                    "Import",
+                    "PropertyIntel"
+                ]
+            },
             "EquipmentSystems.V2.InstalledSystemListExportResponse": {
                 "required": [
                     "hasMore",
@@ -4164,6 +4839,7 @@
                     "locationId",
                     "customerId",
                     "name",
+                    "isInstalledOnEstimated",
                     "createdOn",
                     "modifiedOn",
                     "serialNumber",
@@ -4171,7 +4847,8 @@
                     "manufacturer",
                     "model",
                     "cost",
-                    "status"
+                    "status",
+                    "serviceAreaIds"
                 ],
                 "type": "object",
                 "properties": {
@@ -4240,6 +4917,10 @@
                             "null"
                         ],
                         "format": "date-time"
+                    },
+                    "isInstalledOnEstimated": {
+                        "type": "boolean",
+                        "description": "Whether InstalledOn is an estimate rather than a confirmed date.\nfalse means the date is actual. Always false when the Estimated Installed On Date feature is off."
                     },
                     "createdOn": {
                         "type": "string",
@@ -4347,6 +5028,44 @@
                             "null"
                         ],
                         "format": "date"
+                    },
+                    "capacity": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.InstalledEquipmentCapacityResponse"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Stored capacity. Null when the asset has none."
+                    },
+                    "capacitySource": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.InstalledEquipmentCapacitySource"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Where the capacity came from. Null when the asset has no capacity."
+                    },
+                    "serviceAreaIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "description": "Location areas this asset serves. Empty when it serves none."
+                    },
+                    "physicalLocationAreaId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Location area where the asset is installed. Null when it has none.",
+                        "format": "int64"
                     },
                     "attachments": {
                         "type": [
@@ -4474,6 +5193,12 @@
                         ],
                         "format": "date-time"
                     },
+                    "isInstalledOnEstimated": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
                     "actualReplacementDate": {
                         "type": [
                             "string",
@@ -4590,6 +5315,36 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "physicalLocationAreaId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Physical location area. Null assigns Whole Location and stores no area.",
+                        "format": "int64"
+                    },
+                    "serviceAreaIds": {
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "items": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "description": "Service areas. Null or empty assigns Whole Location and stores no area."
+                    },
+                    "capacity": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.InstalledEquipmentCapacityRequest"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Capacity stored on the equipment. Omit to leave it empty. The source is not part of this request."
                     }
                 },
                 "additionalProperties": false
@@ -4618,6 +5373,31 @@
                     }
                 },
                 "additionalProperties": false
+            },
+            "EquipmentSystems.V2.InstalledEquipmentCapacityRequest": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "format": "decimal"
+                    },
+                    "unit": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.MeasurementUnit"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "Measurement unit name, the same names as equipment-type measurementUnit."
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Capacity written on installed-equipment create and update. The caller does not choose the source."
             },
             "PaginatedResponse_Of_EquipmentSystems.V2.InstalledEquipmentResponse": {
                 "required": [
@@ -4680,6 +5460,9 @@
                             "null"
                         ],
                         "format": "date-time"
+                    },
+                    "isInstalledOnEstimated": {
+                        "type": "boolean"
                     },
                     "actualReplacementDate": {
                         "type": [
@@ -4783,6 +5566,30 @@
                     },
                     "parent": {
                         "$ref": "#/components/schemas/EquipmentSystems.V2.ParentRequestModel"
+                    },
+                    "physicalLocationAreaId": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Omitted leaves the physical location unchanged. Null assigns Whole Location.",
+                        "format": "int64"
+                    },
+                    "serviceAreaIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "format": "int64"
+                        },
+                        "description": "Omitted leaves service areas unchanged. Null or empty assigns Whole Location."
+                    },
+                    "capacity": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EquipmentSystems.V2.InstalledEquipmentCapacityRequest"
+                            }
+                        ],
+                        "description": "Omitted leaves capacity unchanged. Null clears it. The source is not part of this request."
                     }
                 },
                 "additionalProperties": false
@@ -4800,90 +5607,6 @@
                 },
                 "additionalProperties": false,
                 "description": "Result of an attachment file upload operation"
-            },
-            "LocationEquipment.Repositories.Types.RepositoryPageResult_Of_LocationEquipment.CustomFieldTypeModel": {
-                "required": [
-                    "page",
-                    "pageSize",
-                    "hasMore",
-                    "data"
-                ],
-                "type": "object",
-                "properties": {
-                    "page": {
-                        "type": "integer",
-                        "description": "Page number, starting from 1.",
-                        "format": "int32"
-                    },
-                    "pageSize": {
-                        "type": "integer",
-                        "description": "The number of items per page.",
-                        "format": "int32"
-                    },
-                    "hasMore": {
-                        "type": "boolean",
-                        "description": "Indicates whether there are more items available beyond the current page."
-                    },
-                    "data": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/LocationEquipment.CustomFieldTypeModel"
-                        },
-                        "description": "The list of items on the current page."
-                    },
-                    "totalCount": {
-                        "type": [
-                            "integer",
-                            "null"
-                        ],
-                        "description": "Optional total count of items across all pages.",
-                        "format": "int32"
-                    }
-                },
-                "additionalProperties": false,
-                "description": "Implementation of a paginated result for repository queries."
-            },
-            "LocationEquipment.CustomFieldTypeModel": {
-                "required": [
-                    "id",
-                    "name",
-                    "dataType",
-                    "dataTypeOptions"
-                ],
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "integer",
-                        "format": "int64"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "dataType": {
-                        "$ref": "#/components/schemas/CustomFieldDataType"
-                    },
-                    "dataTypeOptions": {
-                        "type": "array",
-                        "items": {
-                            "type": "string"
-                        }
-                    }
-                },
-                "additionalProperties": false
-            },
-            "CustomFieldDataType": {
-                "enum": [
-                    "Text",
-                    "Dropdown",
-                    "Numeric"
-                ],
-                "type": "string",
-                "description": "",
-                "x-enumNames": [
-                    "Text",
-                    "Dropdown",
-                    "Numeric"
-                ]
             }
         },
         "securitySchemes": {
